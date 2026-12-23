@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087e8b">
+<title>PERFUSION PRO — Formation en sciences infirmières</title>
+<style>
+:root{
+  --primary:#087e8b;--primary-dark:#06636d;--bg:#eef5f7;
+  --card:#fff;--text:#19343a;--muted:#63777c;--line:#d8e4e7;
+  --soft:#e5f4f3;--danger:#a32626;--danger-bg:#fff0f0;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--primary);color:white;padding:22px 18px 18px;box-shadow:0 2px 8px #0002}
+.header-inner{max-width:900px;margin:auto}
+.brand{font-size:25px;font-weight:800;letter-spacing:.5px}
+.tagline{font-size:13px;margin-top:5px;opacity:.9}
+main{max-width:900px;margin:18px auto;padding:0 14px 35px}
+.notice{background:#fff8df;border:1px solid #ead58b;color:#5b4b16;padding:13px 14px;border-radius:12px;font-size:13px;line-height:1.5;margin-bottom:16px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+nav button,.action{border:0;border-radius:10px;padding:12px 9px;font-size:14px;font-weight:700;cursor:pointer}
+nav button{background:#dcebed;color:var(--primary-dark)}
+nav button.active,.action{background:var(--primary);color:white}
+nav button:focus-visible,.action:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0bd4b;outline-offset:2px}
+.panel{display:none;background:var(--card);padding:19px;border-radius:16px;box-shadow:0 3px 14px #183b4410}
+.panel.active{display:block}
+h1{font-size:22px;margin:0 0 8px}
+h2{font-size:18px;margin:0 0 14px;color:var(--primary-dark)}
+.intro{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.field{margin-bottom:14px}
+input,select{width:100%;padding:13px;border:1px solid #bdcdd1;border-radius:9px;font-size:16px;background:white;color:var(--text)}
+small.hint{display:block;color:var(--muted);font-size:12px;margin-top:6px;line-height:1.4}
+.action{width:100%;margin-top:4px;font-size:16px}
+.secondary{background:#e5eff0;color:var(--primary-dark)}
+.result{display:none;margin-top:16px;padding:15px;border-radius:12px;background:var(--soft);border:1px solid #b9dfdc;line-height:1.55}
+.result.show{display:block}
+.result strong.big{font-size:25px;color:var(--primary-dark);display:block;margin:5px 0}
+.error{background:var(--danger-bg);border-color:#efc1c1;color:var(--danger)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.tile{background:#f4f8f9;border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile b{display:block;color:var(--primary-dark);font-size:16px;margin-bottom:5px}
+.tile span{font-size:13px;color:var(--muted);line-height:1.4}
+.history-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.history-item:last-child{border-bottom:0}
+.empty{color:var(--muted);font-size:14px}
+.exercise{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.exercise p{line-height:1.5}
+footer{max-width:900px;margin:0 auto;padding:0 16px 24px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:600px){.grid,.cards{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}header{padding:18px 16px}}
+
+.info-block{padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#fbfdfd}
+.info-block h3{margin:0 0 8px;color:var(--primary-dark);font-size:16px}
+.info-block p,.info-block li{font-size:14px;line-height:1.6}
+.info-block ul{padding-left:20px;margin:8px 0}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#e5eff0;color:var(--primary-dark);font-size:11px;font-weight:700;margin-bottom:8px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;line-height:1.45}
+th{background:#e7f1f2;color:var(--primary-dark)}
+.source-link{color:var(--primary-dark);overflow-wrap:anywhere}
+
+
+.quiz-question{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fbfdfd}
+.quiz-question legend{font-weight:700;line-height:1.5;padding:0 4px}
+.quiz-option{display:flex;align-items:flex-start;gap:9px;padding:9px;margin:6px 0;border-radius:8px;background:#f1f6f7;font-size:14px;line-height:1.4}
+.quiz-option input{width:auto;margin:2px 0 0;flex:0 0 auto}
+.feedback{margin-top:8px;font-size:13px;line-height:1.5}
+.correct{color:#176b3a;font-weight:700}.incorrect{color:#a32626;font-weight:700}
+.glossary-search{margin-bottom:14px}
+.term{padding:13px;border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff}
+.term strong{color:var(--primary-dark);font-size:15px}
+.term p{margin:6px 0 0;font-size:14px;line-height:1.5}
+.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.visual-card{border:1px solid var(--line);border-radius:12px;background:#fbfdfd;padding:14px;text-align:center}
+.visual-icon{font-size:38px;line-height:1.4}
+.visual-card h3{font-size:15px;color:var(--primary-dark);margin:6px 0}
+.visual-card p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.score-box{padding:14px;border-radius:12px;background:var(--soft);margin-top:14px;line-height:1.6}
+@media(max-width:600px){.visual-grid{grid-template-columns:1fr}}
+
+
+.profile-grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.stat{background:#f1f7f8;border:1px solid var(--line);padding:12px;border-radius:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--primary-dark)}
+.exam-q,.print-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.exam-q label{display:flex;gap:8px;align-items:flex-start;background:#f3f7f8;padding:8px;border-radius:8px;margin:6px 0}
+.exam-q input{width:auto}
+.certificate{border:7px double var(--primary);padding:24px;text-align:center;background:white}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+
+
+/* ===== Interface modernisée : tableau de bord de formation infirmière ===== */
+:root{
+  --primary:#126b83;--primary-dark:#0b4c63;--bg:#f3f7fa;
+  --card:#ffffff;--text:#203442;--muted:#687b89;--line:#e0e8ee;
+  --soft:#e8f5f7;--danger:#a32626;--danger-bg:#fff0f0;
+}
+body{background:#f3f7fa;color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif}
+header{
+  position:sticky;top:0;z-index:20;padding:17px 24px;
+  background:linear-gradient(115deg,#0b4c63,#147d91);
+  box-shadow:0 5px 18px rgba(20,55,75,.14)
+}
+.header-inner{max-width:1320px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:23px;letter-spacing:.2px}
+.tagline{font-size:12px;opacity:.9}
+main{
+  max-width:1320px;margin:24px auto;padding:0 22px 35px;
+  display:grid;grid-template-columns:250px minmax(0,1fr);
+  grid-template-areas:"notice notice" "nav content";gap:18px;align-items:start
+}
+.notice{grid-area:notice;margin:0;border:1px solid #ead58b;border-radius:13px;box-shadow:0 2px 8px #293d4a08}
+nav{
+  grid-area:nav;display:flex;flex-direction:column;gap:5px;margin:0;
+  padding:12px;background:#fff;border:1px solid var(--line);border-radius:17px;
+  box-shadow:0 5px 20px rgba(31,57,76,.05);position:sticky;top:91px;
+  max-height:calc(100vh - 110px);overflow-y:auto
+}
+nav button{
+  text-align:left;background:transparent;color:#526675;border-radius:10px;
+  padding:11px 12px;font-size:13px;font-weight:650;transition:.18s ease
+}
+nav button:hover{background:#edf5f8;color:var(--primary-dark)}
+nav button.active{background:#e5f3f6;color:var(--primary-dark);box-shadow:inset 3px 0 #16839a}
+.panel{
+  grid-area:content;min-width:0;padding:26px;border:1px solid #e5edf1;
+  border-radius:17px;box-shadow:0 5px 22px rgba(31,57,76,.055)
+}
+.panel.active{display:block}
+h1{font-size:26px;letter-spacing:-.4px;color:#173b50}
+h2{font-size:20px;color:var(--primary-dark)}
+.intro{color:#687b89}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.tile{
+  background:linear-gradient(145deg,#fbfdfe,#f2f8fa);border:1px solid #e1ebef;
+  border-radius:14px;padding:18px;min-height:94px
+}
+.tile b{color:#145d75;font-size:16px}
+.tile span{color:#667987}
+.action{background:#126b83;border-radius:10px;box-shadow:0 3px 8px #126b8326}
+.action:hover{background:#0b4c63}
+.secondary{background:#e8f1f5;color:#174f65}
+input,select{border:1px solid #cbd9e1;border-radius:10px}
+input:focus,select:focus{border-color:#16839a;outline:3px solid #16839a20}
+.result{background:#eaf6f7;border-color:#c7e6e8}
+.info-block,.quiz-question,.visual-card,.term,.exercise,.exam-q,.print-card{
+  border-color:#e0e9ee;border-radius:13px
+}
+th{background:#e8f2f6;color:#174f65}
+footer{max-width:1320px}
+@media(max-width:800px){
+  header{padding:14px 16px}
+  .header-inner{align-items:flex-start;flex-direction:column;gap:3px}
+  main{display:flex;flex-direction:column;margin:14px auto;padding:0 12px 26px;gap:12px}
+  .notice{width:100%}
+  nav{
+    position:static;width:100%;max-height:none;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:9px
+  }
+  nav button{font-size:12px;padding:10px 8px}
+  .panel{width:100%;padding:18px}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .cards,.grid,.profile-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  h1{font-size:22px}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">💧 PERFUSION PRO</div>
+    <div class="tagline">ESPACE DE FORMATION EN SCIENCES INFIRMIÈRES · Apprendre • Comprendre • Calculer • Surveiller</div>
+  </div>
+</header>
+
+<main>
+  <div class="notice">
+    <strong>Attention — outil pédagogique uniquement.</strong>
+    Ces calculs ne constituent ni une prescription ni une consigne de réglage pour un patient.
+    En situation réelle, suivre la prescription et le protocole de l'établissement, vérifier le dispositif
+    et faire confirmer le calcul par un professionnel de santé qualifié.
+  </div>
+
+  <nav aria-label="Navigation principale">
+    <button class="active" data-tab="accueil">Accueil</button>
+    <button data-tab="debit">Débit mL/h</button>
+    <button data-tab="gouttes">Gouttes/min</button>
+    <button data-tab="duree">Durée</button>
+    <button data-tab="volume">Volume</button>
+    <button data-tab="exercices">Exercices</button>
+    <button data-tab="cours">Cours</button>
+    <button data-tab="avantages">Avantages</button>
+    <button data-tab="risques">Risques</button>
+    <button data-tab="solutes">Types de solutés</button>
+    <button data-tab="materiel">Matériel</button>
+    <button data-tab="fiche">Fiche technique</button>
+    <button data-tab="surveillance">Surveillance</button>
+    <button data-tab="sources">Sources</button>
+    <button data-tab="qcm">QCM interactifs</button>
+    <button data-tab="lexique">Dictionnaire</button>
+    <button data-tab="visuels">Fiches visuelles</button>
+    <button data-tab="profil">Profil étudiant</button>
+    <button data-tab="examen">Examen 20 Q</button>
+    <button data-tab="progression">Progression</button>
+    <button data-tab="fichespdf">Fiches PDF</button>
+    <button data-tab="attestation">Attestation</button>
+    <button data-tab="historique">Historique</button>
+  </nav>
+
+  <section id="accueil" class="panel active">
+    <h1>Bienvenue dans PERFUSION PRO</h1>
+    <p class="intro">Un espace d'entraînement pour comprendre les relations mathématiques entre volume, durée, débit et facteur de goutte.</p>
+    <div class="cards">
+      <div class="tile"><b>Débit volumique</b><span>Calcul mathématique en millilitres par heure (mL/h).</span></div>
+      <div class="tile"><b>Débit gravitaire</b><span>Estimation mathématique en gouttes par minute, selon le facteur saisi.</span></div>
+      <div class="tile"><b>Durée</b><span>Étudier la relation entre volume et débit.</span></div>
+      <div class="tile"><b>Volume</b><span>Étudier la relation entre débit et durée.</span></div>
+    </div>
+    <p class="intro" style="margin-top:18px">Choisis un calculateur dans le menu. Les résultats peuvent être enregistrés dans l'historique de cet appareil.</p>
+  </section>
+
+  <section id="debit" class="panel">
+    <h2>Calcul du débit volumique</h2>
+    <p class="intro">Formule mathématique : débit (mL/h) = volume (mL) ÷ durée (h).</p>
+    <form id="formDebit">
+      <div class="field"><label for="dVolume">Volume (mL)</label><input id="dVolume" type="number" min="0.01" step="any" placeholder="Ex. : 500" required></div>
+      <div class="field"><label for="dHeures">Durée (heures)</label><input id="dHeures" type="number" min="0.01" step="any" placeholder="Ex. : 4" required></div>
+      <button class="action" type="submit">Calculer le résultat pédagogique</button>
+    </form>
+    <div id="rDebit" class="result" aria-live="polite"></div>
+  </section>
+
+  <section id="gouttes" class="panel">
+    <h2>Calcul théorique des gouttes par minute</h2>
+    <p class="intro">Formule : (volume × facteur de goutte) ÷ durée en minutes. Le facteur doit être lu sur l'emballage du dispositif utilisé dans l'exercice.</p>
+    <form id="formGouttes">
+      <div class="grid">
+        <div class="field"><label for="gVolume">Volume (mL)</label><input id="gVolume" type="number" min="0.01" step="any" placeholder="Ex. : 500" required></div>
+        <div class="field"><label for="gHeures">Durée (heures)</label><input id="gHeures" type="number" min="0.01" step="any" placeholder="Ex. : 4" required></div>
+      </div>
+      <div class="field">
+        <label for="gFacteur">Facteur de goutte (gouttes/mL)</label>
+        <input id="gFacteur" type="number" min="0.01" step="any" placeholder="Saisir la valeur de l'exercice" required>
+        <small class="hint">Ne sélectionne pas une valeur au hasard : utilise uniquement le facteur fourni dans l'énoncé pédagogique ou indiqué sur le dispositif.</small>
+      </div>
+      <button class="action" type="submit">Calculer le résultat pédagogique</button>
+    </form>
+    <div id="rGouttes" class="result" aria-live="polite"></div>
+  </section>
+
+  <section id="duree" class="panel">
+    <h2>Calcul mathématique de la durée</h2>
+    <p class="intro">Formule : durée (heures) = volume (mL) ÷ débit (mL/h).</p>
+    <form id="formDuree">
+      <div class="grid">
+        <div class="field"><label for="tVolume">Volume (mL)</label><input id="tVolume" type="number" min="0.01" step="any" placeholder="Ex. : 500" required></div>
+        <div class="field"><label for="tDebit">Débit (mL/h)</label><input id="tDebit" type="number" min="0.01" step="any" placeholder="Ex. : 125" required></div>
+      </div>
+      <button class="action" type="submit">Calculer le résultat pédagogique</button>
+    </form>
+    <div id="rDuree" class="result" aria-live="polite"></div>
+  </section>
+
+  <section id="volume" class="panel">
+    <h2>Calcul mathématique du volume</h2>
+    <p class="intro">Formule : volume (mL) = débit (mL/h) × durée (h).</p>
+    <form id="formVolume">
+      <div class="grid">
+        <div class="field"><label for="vDebit">Débit (mL/h)</label><input id="vDebit" type="number" min="0.01" step="any" placeholder="Ex. : 125" required></div>
+        <div class="field"><label for="vHeures">Durée (heures)</label><input id="vHeures" type="number" min="0.01" step="any" placeholder="Ex. : 4" required></div>
+      </div>
+      <button class="action" type="submit">Calculer le résultat pédagogique</button>
+    </form>
+    <div id="rVolume" class="result" aria-live="polite"></div>
+  </section>
+
+  <section id="exercices" class="panel">
+    <h2>Exercices pratiques</h2>
+    <p class="intro">Exercices de calcul fictifs pour vérifier la compréhension des formules. Ils ne décrivent pas la prise en charge d'un patient.</p>
+    <div class="exercise">
+      <strong>Exercice 1 — Débit volumique</strong>
+      <p>Un exercice indique un volume de 600 mL sur 5 heures. Quel est le débit mathématique en mL/h ?</p>
+      <button class="action secondary" type="button" onclick="showAnswer('ans1')">Afficher la correction</button>
+      <div id="ans1" class="result"><strong>Correction :</strong> 600 ÷ 5 = <b>120 mL/h</b>.</div>
+    </div>
+    <div class="exercise">
+      <strong>Exercice 2 — Gouttes par minute</strong>
+      <p>Un exercice indique 300 mL sur 3 heures avec un facteur de 20 gouttes/mL. Quel est le résultat mathématique en gouttes/minute ?</p>
+      <button class="action secondary" type="button" onclick="showAnswer('ans2')">Afficher la correction</button>
+      <div id="ans2" class="result"><strong>Correction :</strong> (300 × 20) ÷ 180 = 33,33, soit environ <b>33 gouttes/minute</b> après arrondi mathématique.</div>
+    </div>
+    <div class="exercise">
+      <strong>Exercice 3 — Durée</strong>
+      <p>Un exercice indique 450 mL et un débit mathématique de 150 mL/h. Quelle durée obtient-on ?</p>
+      <button class="action secondary" type="button" onclick="showAnswer('ans3')">Afficher la correction</button>
+      <div id="ans3" class="result"><strong>Correction :</strong> 450 ÷ 150 = <b>3 heures</b>.</div>
+    </div>
+  </section>
+
+
+  <section id="cours" class="panel">
+    <h2>Cours : notions générales sur la perfusion</h2>
+    <p class="intro">Fiche de révision destinée à l'apprentissage. Les décisions de soins dépendent toujours de l'évaluation clinique, de la prescription et des protocoles en vigueur.</p>
+    <div class="info-block">
+      <h3>Définition</h3>
+      <p>La perfusion intraveineuse est une méthode d'administration qui permet d'introduire une solution ou un médicament directement dans la circulation veineuse au moyen d'un dispositif d'accès vasculaire.</p>
+    </div>
+    <div class="info-block">
+      <h3>Objectifs possibles</h3>
+      <ul>
+        <li>Apporter des liquides lorsqu'une voie intraveineuse est indiquée.</li>
+        <li>Administrer certains médicaments prescrits par voie intraveineuse.</li>
+        <li>Apporter certains électrolytes ou nutriments lorsque cela est médicalement indiqué.</li>
+        <li>Disposer d'un accès veineux pour un traitement ou une prise en charge définie.</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Principes à retenir</h3>
+      <ul>
+        <li>La perfusion doit répondre à une indication clinique et à une prescription appropriée.</li>
+        <li>Le produit, le volume, la durée et le dispositif doivent être vérifiés selon les règles professionnelles.</li>
+        <li>L'hygiène des mains et la technique aseptique sont essentielles pour limiter les infections.</li>
+        <li>La surveillance doit être adaptée au patient, au produit administré et au contexte de soins.</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Voies et dispositifs : aperçu</h3>
+      <p>Il existe différents accès vasculaires, notamment périphériques et centraux. Leur choix relève d'une évaluation professionnelle tenant compte du traitement, de sa durée, des caractéristiques du produit et de l'état du patient.</p>
+    </div>
+  </section>
+
+  <section id="avantages" class="panel">
+    <h2>Avantages et utilité clinique</h2>
+    <p class="intro">La perfusion n'est bénéfique que lorsqu'elle est justifiée, prescrite, adaptée et surveillée. Elle n'est pas automatiquement préférable à la voie orale ou à une autre voie.</p>
+    <div class="info-block">
+      <h3>Utilités possibles</h3>
+      <ul>
+        <li>Permettre l'administration de liquides directement dans la circulation sanguine lorsqu'un apport IV est nécessaire.</li>
+        <li>Permettre l'administration de médicaments qui nécessitent ou justifient la voie intraveineuse.</li>
+        <li>Permettre un apport contrôlé de certains liquides et traitements selon une prescription.</li>
+        <li>Être utile lorsque la voie orale est impossible, insuffisante ou inadaptée à la situation.</li>
+        <li>Contribuer à une prise en charge définie, avec réévaluation régulière de la nécessité de poursuivre la voie IV.</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Condition essentielle</h3>
+      <p>Le bénéfice dépend du bon choix du traitement, de la dose et du débit prescrits, de la compatibilité, de la surveillance et de la réévaluation. Une perfusion inutile ou mal adaptée peut exposer à des risques.</p>
+    </div>
+  </section>
+
+  <section id="risques" class="panel">
+    <h2>Risques, complications et mauvaises pratiques</h2>
+    <p class="intro">Cette rubrique aide à reconnaître les risques. Elle ne remplace pas les procédures locales de prévention et de prise en charge.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Problème ou mauvaise pratique</th><th>Conséquence ou risque possible</th><th>Signes d'alerte possibles</th></tr></thead>
+        <tbody>
+          <tr><td>Débit ou volume non conforme à la prescription</td><td>Apport trop rapide ou trop lent, déséquilibre hydrique ou effet thérapeutique insuffisant.</td><td>Modification de l'état général; signes variables selon le patient et le traitement.</td></tr>
+          <tr><td>Hygiène des mains ou asepsie insuffisante</td><td>Contamination et infection liée au dispositif vasculaire.</td><td>Rougeur, chaleur, douleur locale, écoulement ou fièvre.</td></tr>
+          <tr><td>Infiltration</td><td>Passage d'une solution non vésicante dans les tissus autour de la veine.</td><td>Gonflement, douleur, peau parfois froide, fuite ou modification du site.</td></tr>
+          <tr><td>Extravasation</td><td>Fuite d'un produit vésicant ou irritant dans les tissus, avec risque de lésion tissulaire.</td><td>Douleur, brûlure, gonflement ou changement de l'aspect cutané.</td></tr>
+          <tr><td>Phlébite</td><td>Inflammation de la veine.</td><td>Rougeur, chaleur, douleur ou sensibilité le long de la veine.</td></tr>
+          <tr><td>Surveillance insuffisante</td><td>Détection tardive d'une complication ou d'une réaction au traitement.</td><td>Signes locaux ou généraux non repérés rapidement.</td></tr>
+          <tr><td>Matériel ou produit contaminé / réutilisation inappropriée</td><td>Transmission d'agents infectieux.</td><td>Une infection peut apparaître avec des signes locaux ou généraux.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-block">
+      <h3>Conduite de sécurité générale</h3>
+      <p>En présence d'une douleur inhabituelle, d'un gonflement, d'une rougeur, d'une fuite, d'une fièvre ou d'un changement de l'état du patient, prévenir immédiatement le professionnel responsable et appliquer le protocole de l'établissement. Ne pas tenter de corriger seul un débit ou un dispositif chez un patient.</p>
+    </div>
+  </section>
+
+  <section id="solutes" class="panel">
+    <h2>Types de solutés : aperçu pédagogique</h2>
+    <p class="intro">Les catégories ci-dessous sont présentées pour la compréhension des cours. Le choix d'un soluté dépend de l'indication, du bilan clinique et biologique, des contre-indications et de la prescription.</p>
+    <div class="info-block">
+      <h3>Cristalloïdes</h3>
+      <p>Solutions aqueuses contenant de petites molécules ou des électrolytes. Elles sont utilisées dans différentes situations de prise en charge hydrique ou électrolytique, selon le contexte clinique.</p>
+    </div>
+    <div class="info-block">
+      <h3>Colloïdes</h3>
+      <p>Solutions contenant des molécules de plus grande taille. Leur utilisation dépend d'indications précises, de leurs bénéfices et de leurs risques; elles ne sont pas interchangeables avec les cristalloïdes.</p>
+    </div>
+    <div class="info-block">
+      <h3>Autres préparations intraveineuses</h3>
+      <p>Certains produits IV peuvent contenir du glucose, des électrolytes, des médicaments ou des éléments nutritifs. Leur composition, leur compatibilité et leur surveillance doivent être vérifiées à partir de références professionnelles fiables.</p>
+    </div>
+    <div class="info-block">
+      <h3>À ne pas faire</h3>
+      <p>Ne pas choisir, mélanger ou remplacer un soluté sur la base de cette fiche. Les compositions, concentrations, compatibilités et indications doivent être vérifiées dans les références officielles et selon la prescription.</p>
+    </div>
+  </section>
+
+  <section id="materiel" class="panel">
+    <h2>Matériel de perfusion</h2>
+    <p class="intro">Présentation des familles de matériel que l'étudiant peut rencontrer. La sélection et l'utilisation sont encadrées par la formation pratique et les protocoles locaux.</p>
+    <div class="cards">
+      <div class="tile"><b>Contenant de solution</b><span>Poche ou flacon contenant la préparation prescrite.</span></div>
+      <div class="tile"><b>Tubulure</b><span>Dispositif de transfert du liquide vers l'accès vasculaire.</span></div>
+      <div class="tile"><b>Dispositif d'accès vasculaire</b><span>Accès veineux périphérique ou autre dispositif adapté à la situation.</span></div>
+      <div class="tile"><b>Régulateur ou pompe</b><span>Dispositif de contrôle de l'administration, selon le matériel et le protocole.</span></div>
+      <div class="tile"><b>Matériel de protection</b><span>Équipements de protection et produits d'hygiène requis selon le soin.</span></div>
+      <div class="tile"><b>Matériel de fixation et pansement</b><span>Éléments conçus pour stabiliser et protéger le site selon les recommandations.</span></div>
+    </div>
+    <div class="info-block">
+      <h3>Point de sécurité</h3>
+      <p>Vérifier l'intégrité, la date de péremption, l'emballage, la stérilité lorsque requise et l'usage prévu par le fabricant. Le matériel à usage unique ne doit pas être réutilisé.</p>
+    </div>
+  </section>
+
+  <section id="fiche" class="panel">
+    <h2>Fiche technique pédagogique</h2>
+    <p class="intro">Fiche de synthèse pour les cours et les stages. Ce n'est pas un protocole opératoire : les gestes techniques doivent être appris auprès d'un encadrant qualifié et selon les procédures de l'établissement.</p>
+    <div class="info-block"><span class="tag">IDENTIFICATION</span><h3>Intitulé</h3><p>Perfusion intraveineuse — principes de préparation, d'administration surveillée et de traçabilité.</p></div>
+    <div class="info-block"><span class="tag">OBJECTIF</span><h3>But général</h3><p>Administrer par voie veineuse un liquide ou un médicament lorsqu'une indication clinique et une prescription le justifient.</p></div>
+    <div class="info-block"><span class="tag">AVANT LE SOIN</span><h3>Vérifications à connaître</h3><ul><li>Prescription valide et indication confirmée.</li><li>Identité du patient et allergies ou précautions pertinentes, selon le protocole.</li><li>Produit, concentration, volume, durée, voie et compatibilités vérifiés par le professionnel responsable.</li><li>Matériel adapté, emballage intact et dates de validité vérifiées.</li><li>Information du patient et respect de son intimité.</li></ul></div>
+    <div class="info-block"><span class="tag">PRÉVENTION</span><h3>Hygiène et asepsie</h3><p>Hygiène des mains aux moments indiqués, environnement propre, technique aseptique et manipulation conforme aux recommandations de prévention des infections. Les exigences varient selon le type d'accès vasculaire.</p></div>
+    <div class="info-block"><span class="tag">SURVEILLANCE</span><h3>Éléments à observer</h3><ul><li>État général et réponse au traitement.</li><li>Site d'insertion : douleur, rougeur, chaleur, gonflement, fuite ou écoulement.</li><li>Fonctionnement du dispositif et paramètres prescrits, selon le protocole.</li><li>Signes d'intolérance ou de surcharge hydrique selon le contexte clinique.</li></ul></div>
+    <div class="info-block"><span class="tag">APRÈS / TRAÇABILITÉ</span><h3>Documentation</h3><p>Tracer selon les règles de l'établissement : produit administré, paramètres prescrits et réalisés, horaires, observations, tolérance, incidents et mesures prises par l'équipe habilitée.</p></div>
+    <div class="info-block"><h3>Limite importante</h3><p>Cette fiche ne donne pas les étapes de ponction, de pose de cathéter, de branchement ni de réglage. Ces gestes nécessitent une formation pratique supervisée, une habilitation appropriée et le protocole local.</p></div>
+  </section>
+
+  <section id="surveillance" class="panel">
+    <h2>Surveillance infirmière : points d'apprentissage</h2>
+    <div class="info-block">
+      <h3>Surveillance locale</h3>
+      <ul><li>Observer l'apparition de douleur ou de sensibilité.</li><li>Rechercher rougeur, chaleur, gonflement, fuite ou écoulement.</li><li>Être attentif à une modification inhabituelle du site ou du dispositif.</li></ul>
+    </div>
+    <div class="info-block">
+      <h3>Surveillance générale</h3>
+      <ul><li>Observer l'état général et les paramètres pertinents selon la prescription et le contexte.</li><li>Rechercher une réaction inattendue au produit administré.</li><li>Évaluer les signes pouvant évoquer une intolérance ou une surcharge hydrique, selon le patient.</li></ul>
+    </div>
+    <div class="info-block">
+      <h3>Communication et alerte</h3>
+      <p>Tout signe préoccupant doit être communiqué sans délai au professionnel responsable. Les mesures à prendre relèvent du protocole de l'établissement et du niveau de compétence de la personne qui intervient.</p>
+    </div>
+  </section>
+
+  <section id="sources" class="panel">
+    <h2>Sources et références</h2>
+    <p class="intro">Références consultées pour préparer les notions de sécurité, de prévention des infections et de complications. Les protocoles nationaux et ceux de l'établissement de stage restent prioritaires.</p>
+    <div class="info-block">
+      <h3>NCBI Bookshelf — IV Therapy Management</h3>
+      <p>Présentation des complications possibles, notamment infiltration, extravasation, phlébite et infection.</p>
+      <a class="source-link" href="https://www.ncbi.nlm.nih.gov/books/NBK596734/" target="_blank" rel="noopener">Consulter la référence NCBI</a>
+    </div>
+    <div class="info-block">
+      <h3>CDC — Prévention des infections liées aux cathéters intravasculaires</h3>
+      <p>Recommandations relatives à l'hygiène des mains et aux techniques aseptiques.</p>
+      <a class="source-link" href="https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infection/prevention-strategies.html" target="_blank" rel="noopener">Consulter les recommandations du CDC</a>
+    </div>
+    <div class="info-block">
+      <h3>CDC — Pratiques d'injection sécuritaires</h3>
+      <p>Principes de prévention de la contamination et de réutilisation dangereuse du matériel.</p>
+      <a class="source-link" href="https://www.cdc.gov/injection-safety/hcp/clinical-safety/" target="_blank" rel="noopener">Consulter les recommandations du CDC</a>
+    </div>
+    <div class="info-block">
+      <h3>Note sur les références</h3>
+      <p>Les informations de cette application sont un support d'étude simplifié. Elles doivent être confrontées aux cours, aux recommandations actualisées et aux protocoles applicables dans le pays et l'établissement de soins.</p>
+    </div>
+  </section>
+
+
+  <section id="qcm" class="panel">
+    <h2>QCM interactifs — connaissances générales</h2>
+    <p class="intro">Choisis une réponse pour chaque question, puis appuie sur « Corriger ». Ces questions évaluent des notions générales et ne remplacent pas une formation pratique supervisée.</p>
+    <form id="quizForm">
+      <fieldset class="quiz-question">
+        <legend>1. Quel est le rôle principal d'une perfusion intraveineuse ?</legend>
+        <label class="quiz-option"><input type="radio" name="q1" value="a"> Administrer un liquide ou un médicament dans la circulation veineuse lorsqu'il existe une indication.</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="b"> Remplacer systématiquement toute prise orale.</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="c"> Traiter toutes les maladies.</label>
+        <div class="feedback" id="f1"></div>
+      </fieldset>
+      <fieldset class="quiz-question">
+        <legend>2. Quelle mesure contribue à prévenir les infections liées aux soins ?</legend>
+        <label class="quiz-option"><input type="radio" name="q2" value="a"> Réutiliser le matériel à usage unique.</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="b"> Respecter l'hygiène des mains et les techniques aseptiques.</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="c"> Toucher les parties stériles avec des mains non préparées.</label>
+        <div class="feedback" id="f2"></div>
+      </fieldset>
+      <fieldset class="quiz-question">
+        <legend>3. Quel signe au site de perfusion doit être signalé au professionnel responsable ?</legend>
+        <label class="quiz-option"><input type="radio" name="q3" value="a"> Gonflement ou douleur inhabituelle.</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="b"> Aucun changement et absence de gêne.</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="c"> Le fait que le patient parle.</label>
+        <div class="feedback" id="f3"></div>
+      </fieldset>
+      <fieldset class="quiz-question">
+        <legend>4. Quelle formule mathématique donne le débit volumique en mL/h ?</legend>
+        <label class="quiz-option"><input type="radio" name="q4" value="a"> Durée ÷ volume.</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="b"> Volume × durée.</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="c"> Volume ÷ durée en heures.</label>
+        <div class="feedback" id="f4"></div>
+      </fieldset>
+      <fieldset class="quiz-question">
+        <legend>5. Qui doit confirmer la prescription et les paramètres d'administration pour un patient ?</legend>
+        <label class="quiz-option"><input type="radio" name="q5" value="a"> Une personne sans formation.</label>
+        <label class="quiz-option"><input type="radio" name="q5" value="b"> Le professionnel de santé habilité, selon les règles et protocoles applicables.</label>
+        <label class="quiz-option"><input type="radio" name="q5" value="c"> Un calculateur seul.</label>
+        <div class="feedback" id="f5"></div>
+      </fieldset>
+      <button class="action" type="submit">Corriger mes réponses</button>
+      <button class="action secondary" id="resetQuiz" type="button">Recommencer</button>
+    </form>
+    <div id="quizScore" class="score-box" hidden aria-live="polite"></div>
+  </section>
+
+  <section id="lexique" class="panel">
+    <h2>Dictionnaire médical</h2>
+    <p class="intro">Recherche un terme pour afficher une définition courte. Les définitions sont simplifiées à des fins d'apprentissage.</p>
+    <input id="glossarySearch" class="glossary-search" type="search" placeholder="Rechercher un terme…">
+    <div id="glossaryList">
+      <div class="term"><strong>Asepsie</strong><p>Ensemble des mesures destinées à éviter l'introduction de micro-organismes dans un site ou un matériel.</p></div>
+      <div class="term"><strong>Cathéter</strong><p>Petit dispositif médical souple introduit dans un vaisseau ou une cavité pour un usage médical déterminé.</p></div>
+      <div class="term"><strong>Cristalloïde</strong><p>Solution aqueuse contenant des électrolytes ou de petites molécules dissoutes.</p></div>
+      <div class="term"><strong>Débit</strong><p>Quantité de liquide administrée par unité de temps, par exemple en mL par heure dans un exercice.</p></div>
+      <div class="term"><strong>Extravasation</strong><p>Fuite d'un produit vésicant ou irritant hors du vaisseau vers les tissus environnants.</p></div>
+      <div class="term"><strong>Facteur de goutte</strong><p>Nombre de gouttes correspondant à un millilitre pour un dispositif donné, indiqué par le fabricant.</p></div>
+      <div class="term"><strong>Infiltration</strong><p>Passage d'une solution perfusée dans les tissus autour du vaisseau, plutôt que dans la circulation veineuse.</p></div>
+      <div class="term"><strong>Intraveineux (IV)</strong><p>Qui se trouve dans une veine ou qui est administré par voie veineuse.</p></div>
+      <div class="term"><strong>Phlébite</strong><p>Inflammation d'une veine; elle peut notamment se manifester par douleur, rougeur ou chaleur locale.</p></div>
+      <div class="term"><strong>Soluté</strong><p>Solution liquide préparée pour un usage médical; sa composition et son indication doivent être vérifiées.</p></div>
+      <div class="term"><strong>Tubulure</strong><p>Tube faisant partie d'un dispositif de perfusion et permettant le passage du liquide.</p></div>
+    </div>
+    <p id="noTerm" class="empty" hidden>Aucun terme ne correspond à cette recherche.</p>
+  </section>
+
+  <section id="visuels" class="panel">
+    <h2>Fiches visuelles — matériel et complications</h2>
+    <p class="intro">Repères visuels simplifiés pour mémoriser les noms et les notions. Les pictogrammes sont symboliques et ne représentent pas un guide de manipulation.</p>
+    <h3 style="color:var(--primary-dark)">Matériel : reconnaître les éléments</h3>
+    <div class="visual-grid">
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">🧴</div><h3>Poche ou flacon</h3><p>Contenant de la solution prescrite. Vérifier l'étiquette, l'intégrité et la date de validité selon le protocole.</p></div>
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">〰️</div><h3>Tubulure</h3><p>Conduit qui fait partie du dispositif d'administration du liquide.</p></div>
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">🩹</div><h3>Pansement de fixation</h3><p>Protège et stabilise le site selon le dispositif et les recommandations applicables.</p></div>
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">⚙️</div><h3>Pompe ou régulateur</h3><p>Équipement de contrôle de l'administration. Son utilisation dépend de la prescription et de la formation.</p></div>
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">🧤</div><h3>Équipements de protection</h3><p>Équipements choisis selon l'évaluation du risque et les précautions standard.</p></div>
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">🩺</div><h3>Surveillance clinique</h3><p>Observation du patient et du site, selon le traitement et le protocole de soins.</p></div>
+    </div>
+    <h3 style="color:var(--primary-dark);margin-top:20px">Complications : signes à connaître</h3>
+    <div class="visual-grid">
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">🔴</div><h3>Phlébite</h3><p>Inflammation veineuse possible : douleur, rougeur, chaleur ou sensibilité le long de la veine.</p></div>
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">💧</div><h3>Infiltration</h3><p>Du liquide passe dans les tissus autour du vaisseau : gonflement, gêne ou fuite possible.</p></div>
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">⚠️</div><h3>Extravasation</h3><p>Fuite d'un produit irritant ou vésicant dans les tissus : douleur, gonflement ou changement cutané possible.</p></div>
+      <div class="visual-card"><div class="visual-icon" aria-hidden="true">🌡️</div><h3>Infection</h3><p>Signes possibles : rougeur, chaleur, écoulement, douleur locale ou fièvre.</p></div>
+    </div>
+    <div class="info-block"><h3>Rappel de sécurité</h3><p>Ces cartes aident à reconnaître des notions. En cas de signe anormal chez un patient, avertir immédiatement le professionnel responsable et suivre le protocole de l'établissement.</p></div>
+  </section>
+
+  
+<section id="profil" class="panel">
+<h2>Profil étudiant</h2><p class="intro">Profil local sur cet appareil. N'inscris aucune donnée concernant un patient.</p>
+<form id="profileForm"><div class="profile-grid">
+<div class="field"><label for="studentName">Nom ou pseudonyme</label><input id="studentName" maxlength="60" placeholder="Ton nom"></div>
+<div class="field"><label for="studentLevel">Niveau d'étude</label><select id="studentLevel"><option value="">Choisir</option><option>Débutant</option><option>Sciences infirmières</option><option>Médecine</option><option>Autre formation en santé</option></select></div>
+</div><button class="action">Enregistrer mon profil</button></form><div id="profileMsg" class="result"></div>
+</section>
+
+<section id="examen" class="panel">
+<h2>Examen d'entraînement — 20 questions</h2>
+<p class="intro">Évaluation théorique uniquement. Un bon score ne constitue pas une qualification clinique.</p>
+<form id="examForm"><div id="examQuestions"></div><button class="action">Corriger mes réponses</button><button class="action secondary" type="button" id="examReset">Recommencer</button></form>
+<div id="examResult" class="result" aria-live="polite"></div>
+</section>
+
+<section id="progression" class="panel">
+<h2>Ma progression</h2><p class="intro">Résultats conservés localement sur cet appareil.</p>
+<div class="stats"><div class="stat"><b id="examCount">0</b>Examens</div><div class="stat"><b id="bestScore">—</b>Meilleur score</div><div class="stat"><b id="averageScore">—</b>Moyenne</div></div>
+<div id="progressItems" class="empty">Aucun examen terminé.</div>
+<button class="action secondary" id="clearProgress" type="button">Effacer la progression</button>
+</section>
+
+<section id="fichespdf" class="panel">
+<h2>Fiches pédagogiques imprimables</h2><p class="intro">Choisis « Imprimer » puis « Enregistrer au format PDF » dans les options d'impression du navigateur.</p>
+<div class="print-card"><h3>Fiche 1 — Principes généraux</h3><p><b>Définition :</b> administration d'une solution ou d'un médicament dans la circulation veineuse à l'aide d'un dispositif adapté.</p><p><b>Principes :</b> indication et prescription appropriées, vérification du produit et du dispositif, hygiène des mains, technique aseptique, surveillance et traçabilité.</p><p><b>Risques :</b> infection, infiltration, extravasation, phlébite, réaction au produit et déséquilibre hydrique selon le contexte.</p><button class="action" type="button" onclick="printSheet('sheet1')">Imprimer / PDF</button><div id="sheet1" hidden><h1>PERFUSION PRO — Fiche pédagogique</h1><h2>Principes généraux</h2><p>La perfusion est l'administration IV d'une solution ou d'un médicament lorsque cela est indiqué et prescrit.</p><p>Principes : vérification, hygiène des mains, asepsie, surveillance et traçabilité.</p><p>Risques : infection, infiltration, extravasation, phlébite et réaction au produit.</p><p>Support pédagogique uniquement.</p></div></div>
+<div class="print-card"><h3>Fiche 2 — Surveillance et signes d'alerte</h3><p>Observer l'état général et le site : douleur, rougeur, chaleur, gonflement, fuite, écoulement ou fièvre. Signaler rapidement tout signe préoccupant au professionnel responsable et suivre le protocole local.</p><button class="action" type="button" onclick="printSheet('sheet2')">Imprimer / PDF</button><div id="sheet2" hidden><h1>PERFUSION PRO — Fiche pédagogique</h1><h2>Surveillance et signes d'alerte</h2><p>Observer l'état général et le site : douleur, rougeur, chaleur, gonflement, fuite, écoulement ou fièvre. Signaler rapidement tout signe préoccupant au professionnel responsable et suivre le protocole local.</p><p>Support pédagogique uniquement.</p></div></div>
+</section>
+
+<section id="attestation" class="panel">
+<h2>Attestation de participation pédagogique</h2><p class="intro">Générée après un score d'au moins 70 % à l'examen. Ce document n'est ni un diplôme, ni une certification officielle, ni une habilitation clinique.</p>
+<div id="certificate" class="certificate"><h2>PERFUSION PRO</h2><h3>ATTESTATION DE PARTICIPATION</h3><p>Cette attestation indique que</p><h2 id="certName">Étudiant(e)</h2><p>a obtenu au moins 70 % à un examen pédagogique sur les notions générales de perfusion intraveineuse.</p><p><b>Résultat :</b> <span id="certScore">Aucun résultat admissible</span></p><p><b>Date :</b> <span id="certDate">—</span></p><small>Document personnel non officiel. Ne constitue pas une qualification professionnelle ou une autorisation de pratiquer un soin.</small></div>
+<button class="action" id="printCert" type="button">Imprimer / PDF</button><p id="certMsg" class="intro">Termine un examen avec au moins 70 % pour obtenir cette attestation.</p>
+</section>
+
+<section id="historique" class="panel">
+    <h2>Historique des calculs</h2>
+    <p class="intro">Les derniers calculs pédagogiques sont conservés localement dans le navigateur de cet appareil. Évite d'y saisir des informations permettant d'identifier un patient.</p>
+    <div id="historyList" class="empty">Aucun calcul enregistré.</div>
+    <button id="clearHistory" class="action secondary" type="button">Effacer l'historique</button>
+  </section>
+</main>
+
+<footer>
+  PERFUSION PRO 2.0 — Version pédagogique. Les résultats sont des opérations mathématiques et ne remplacent jamais une prescription, un protocole local ou la vérification par un professionnel qualifié.
+</footer>
+
+<script>
+"use strict";
+
+const HISTORY_KEY = "perfusionProHistoryV1";
+
+function readPositive(id, label) {
+  const input = document.getElementById(id);
+  const value = Number(input.value);
+  if (input.value.trim() === "" || !Number.isFinite(value) || value <= 0) {
+    throw new Error("Saisis une valeur numérique supérieure à zéro pour : " + label + ".");
+  }
+  return value;
+}
+
+function showResult(id, title, value, unit, formula, historyLabel) {
+  const box = document.getElementById(id);
+  box.className = "result show";
+  box.replaceChildren();
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  const big = document.createElement("strong");
+  big.className = "big";
+  big.textContent = value + " " + unit;
+  const detail = document.createElement("div");
+  detail.textContent = "Opération : " + formula;
+  const note = document.createElement("div");
+  note.textContent = "Résultat mathématique pédagogique — à ne pas utiliser seul pour régler une perfusion.";
+  box.append(heading, big, detail, note);
+
+  saveHistory(historyLabel + " : " + value + " " + unit + " (" + formula + ")");
+}
+
+function showError(id, message) {
+  const box = document.getElementById(id);
+  box.className = "result show error";
+  box.textContent = message;
+}
+
+function runCalculation(resultId, calculation) {
+  try { calculation(); }
+  catch (error) { showError(resultId, error.message || "Vérifie les valeurs saisies."); }
+}
+
+document.getElementById("formDebit").addEventListener("submit", function(event) {
+  event.preventDefault();
+  runCalculation("rDebit", function() {
+    const volume = readPositive("dVolume", "volume");
+    const hours = readPositive("dHeures", "durée");
+    const rate = volume / hours;
+    showResult("rDebit", "Débit volumique calculé", rate.toFixed(2), "mL/h",
+      volume + " ÷ " + hours, "Débit volumique");
+  });
+});
+
+document.getElementById("formGouttes").addEventListener("submit", function(event) {
+  event.preventDefault();
+  runCalculation("rGouttes", function() {
+    const volume = readPositive("gVolume", "volume");
+    const hours = readPositive("gHeures", "durée");
+    const factor = readPositive("gFacteur", "facteur de goutte");
+    const minutes = hours * 60;
+    const drops = (volume * factor) / minutes;
+    showResult("rGouttes", "Débit gravitaire théorique", drops.toFixed(2),
+      "gouttes/min", "(" + volume + " × " + factor + ") ÷ " + minutes,
+      "Débit gravitaire");
+    const rounded = document.createElement("p");
+    rounded.textContent = "Arrondi mathématique à l'entier le plus proche : " + Math.round(drops) + " gouttes/min. Ce nombre n'est pas une consigne de réglage clinique.";
+    document.getElementById("rGouttes").appendChild(rounded);
+  });
+});
+
+document.getElementById("formDuree").addEventListener("submit", function(event) {
+  event.preventDefault();
+  runCalculation("rDuree", function() {
+    const volume = readPositive("tVolume", "volume");
+    const rate = readPositive("tDebit", "débit");
+    const hours = volume / rate;
+    const wholeHours = Math.floor(hours);
+    const minutes = Math.round((hours - wholeHours) * 60);
+    showResult("rDuree", "Durée mathématique calculée", hours.toFixed(2),
+      "heures", volume + " ÷ " + rate,
+      "Durée");
+    const detail = document.createElement("p");
+    detail.textContent = "Équivalent approximatif : " + wholeHours + " h " + minutes + " min.";
+    document.getElementById("rDuree").appendChild(detail);
+  });
+});
+
+document.getElementById("formVolume").addEventListener("submit", function(event) {
+  event.preventDefault();
+  runCalculation("rVolume", function() {
+    const rate = readPositive("vDebit", "débit");
+    const hours = readPositive("vHeures", "durée");
+    const volume = rate * hours;
+    showResult("rVolume", "Volume mathématique calculé", volume.toFixed(2),
+      "mL", rate + " × " + hours, "Volume");
+  });
+});
+
+function showAnswer(id) {
+  document.getElementById(id).classList.toggle("show");
+}
+
+function getHistory() {
+  try {
+    const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch (_) { return []; }
+}
+
+function saveHistory(description) {
+  const history = getHistory();
+  history.unshift({ description: description, date: new Date().toLocaleString("fr-FR") });
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+  const history = getHistory();
+  list.replaceChildren();
+  if (history.length === 0) {
+    list.className = "empty";
+    list.textContent = "Aucun calcul enregistré.";
+    return;
+  }
+  list.className = "";
+  history.forEach(function(item) {
+    const row = document.createElement("div");
+    row.className = "history-item";
+    const title = document.createElement("strong");
+    title.textContent = item.description;
+    const date = document.createElement("div");
+    date.className = "empty";
+    date.textContent = item.date;
+    row.append(title, date);
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("clearHistory").addEventListener("click", function() {
+  if (confirm("Effacer tous les calculs pédagogiques enregistrés sur cet appareil ?")) {
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+  }
+});
+
+document.querySelectorAll("nav button").forEach(function(button) {
+  button.addEventListener("click", function() {
+    document.querySelectorAll("nav button").forEach(function(item) {
+      item.classList.toggle("active", item === button);
+    });
+    document.querySelectorAll(".panel").forEach(function(panel) {
+      panel.classList.toggle("active", panel.id === button.dataset.tab);
+    });
+    if (button.dataset.tab === "historique") renderHistory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+
+const quizAnswers = {
+  q1: { value: "a", explanation: "La voie IV permet d'administrer certains liquides ou médicaments lorsqu'elle est indiquée." },
+  q2: { value: "b", explanation: "L'hygiène des mains et les techniques aseptiques réduisent le risque de contamination." },
+  q3: { value: "a", explanation: "Une douleur ou un gonflement inhabituel au site doit être signalé rapidement." },
+  q4: { value: "c", explanation: "Le débit volumique se calcule en divisant le volume par la durée en heures." },
+  q5: { value: "b", explanation: "La prescription et les paramètres relèvent des professionnels habilités et des protocoles applicables." }
+};
+
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  let score = 0;
+  Object.keys(quizAnswers).forEach(function(key, index) {
+    const chosen = document.querySelector('input[name="' + key + '"]:checked');
+    const feedback = document.getElementById("f" + (index + 1));
+    if (chosen && chosen.value === quizAnswers[key].value) {
+      score++;
+      feedback.className = "feedback correct";
+      feedback.textContent = "Bonne réponse. " + quizAnswers[key].explanation;
+    } else {
+      feedback.className = "feedback incorrect";
+      feedback.textContent = "Réponse incorrecte ou absente. " + quizAnswers[key].explanation;
+    }
+  });
+  const scoreBox = document.getElementById("quizScore");
+  scoreBox.hidden = false;
+  scoreBox.textContent = "Résultat : " + score + " / 5. " +
+    (score === 5 ? "Excellent travail !" : "Relis les explications et recommence pour progresser.");
+});
+
+document.getElementById("resetQuiz").addEventListener("click", function() {
+  document.getElementById("quizForm").reset();
+  document.querySelectorAll(".feedback").forEach(function(item) {
+    item.textContent = "";
+    item.className = "feedback";
+  });
+  document.getElementById("quizScore").hidden = true;
+  document.getElementById("quizScore").textContent = "";
+});
+
+document.getElementById("glossarySearch").addEventListener("input", function() {
+  const query = this.value.trim().toLocaleLowerCase("fr");
+  const terms = document.querySelectorAll("#glossaryList .term");
+  let visible = 0;
+  terms.forEach(function(term) {
+    const match = term.textContent.toLocaleLowerCase("fr").includes(query);
+    term.hidden = !match;
+    if (match) visible++;
+  });
+  document.getElementById("noTerm").hidden = visible !== 0;
+});
+
+
+const examQuestionsData = [
+["La perfusion IV permet :",["D'administrer certains liquides ou médicaments lorsqu'ils sont indiqués","De remplacer toujours la voie orale","De traiter toutes les maladies"],0],
+["L'hygiène des mains contribue à :",["Décorer le poste","Réduire les infections","Accélérer le débit"],1],
+["Douleur et gonflement au site :",["À ignorer","À signaler au responsable","À masser systématiquement"],1],
+["Débit mL/h :",["Volume ÷ durée en heures","Durée ÷ volume","Volume × durée"],0],
+["Le facteur de goutte doit être :",["Deviner","Choisir au hasard","Lu sur le dispositif ou fourni dans l'exercice"],2],
+["L'extravasation est :",["Une fuite de produit irritant/vésicant dans les tissus","Une température","Une désinfection"],0],
+["La phlébite est :",["Une inflammation veineuse","Un soluté","Un pansement"],0],
+["Une tubulure est :",["Un médicament","Un conduit du dispositif","Un antiseptique"],1],
+["Un cristalloïde est :",["Une solution aqueuse avec petites molécules/électrolytes","Un cathéter","Un pansement"],0],
+["Le choix d'un soluté dépend :",["De sa couleur","De l'indication et de la prescription","Du choix de l'étudiant"],1],
+["L'infiltration désigne :",["Le passage du liquide dans les tissus autour du vaisseau","Une infection respiratoire","Une mesure"],0],
+["Le matériel à usage unique doit être :",["Réutilisé","Partagé","Utilisé selon sa destination puis éliminé"],2],
+["La traçabilité sert à :",["Documenter les soins et observations","Remplacer la surveillance","Éviter la prescription"],0],
+["Une pompe de perfusion est :",["Un équipement de contrôle","Un soluté","Un antiseptique"],0],
+["La perfusion est toujours préférable à la voie orale :",["Vrai","Faux","La nuit seulement"],1],
+["Rougeur, chaleur et douleur le long d'une veine peuvent évoquer :",["Une phlébite","Une amélioration certaine","Une déshydratation uniquement"],0],
+["En cas de signe préoccupant, l'étudiant doit :",["Modifier seul le débit","Alerter le responsable et suivre le protocole","Retirer systématiquement le dispositif"],1],
+["Durée mathématique :",["Volume ÷ débit","Débit ÷ volume","Volume + débit"],0],
+["Volume mathématique :",["Débit × durée","Débit ÷ durée","Durée ÷ débit"],0],
+["PERFUSION PRO est :",["Un outil autonome de prescription","Un support pédagogique","Un dispositif médical certifié"],1]
+];
+const EXAM_KEY="pp_exam_results", PROFILE_KEY="pp_student_profile";
+function getExamResults(){try{return JSON.parse(localStorage.getItem(EXAM_KEY)||"[]")}catch(e){return []}}
+function buildExam(){
+ const host=document.getElementById("examQuestions"); host.replaceChildren();
+ examQuestionsData.forEach((q,i)=>{
+  const fs=document.createElement("fieldset");fs.className="exam-q";
+  const legend=document.createElement("legend");legend.textContent=(i+1)+". "+q[0];fs.appendChild(legend);
+  q[1].forEach((opt,j)=>{const lab=document.createElement("label"),radio=document.createElement("input"),span=document.createElement("span");radio.type="radio";radio.name="exam"+i;radio.value=j;span.textContent=opt;lab.append(radio,span);fs.appendChild(lab)});
+  host.appendChild(fs);
+ });
+}
+function updateProgress(){
+ const r=getExamResults();document.getElementById("examCount").textContent=r.length;
+ if(!r.length){document.getElementById("bestScore").textContent="—";document.getElementById("averageScore").textContent="—";document.getElementById("progressItems").textContent="Aucun examen terminé.";return}
+ document.getElementById("bestScore").textContent=Math.max(...r.map(x=>x.pct))+"%";
+ document.getElementById("averageScore").textContent=Math.round(r.reduce((a,x)=>a+x.pct,0)/r.length)+"%";
+ const list=document.getElementById("progressItems");list.replaceChildren();
+ r.forEach((x,i)=>{const p=document.createElement("p");p.className="history-item";p.textContent="Examen "+(i+1)+" : "+x.score+"/20 ("+x.pct+" %) — "+x.date;list.appendChild(p)});
+ updateCertificate();
+}
+function updateCertificate(){
+ let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")}catch(e){}
+ const eligible=getExamResults().find(x=>x.pct>=70);
+ document.getElementById("certName").textContent=profile.name||"Étudiant(e)";
+ document.getElementById("certScore").textContent=eligible?eligible.score+"/20 ("+eligible.pct+" %)":"Aucun résultat admissible";
+ document.getElementById("certDate").textContent=eligible?eligible.date:"—";
+ document.getElementById("certMsg").textContent=eligible?"Attestation pédagogique disponible. Document non officiel.":"Termine un examen avec au moins 70 % pour obtenir cette attestation.";
+}
+document.getElementById("examForm").addEventListener("submit",e=>{
+ e.preventDefault();let score=0,missing=0;
+ examQuestionsData.forEach((q,i)=>{const a=document.querySelector('input[name="exam'+i+'"]:checked');if(!a)missing++;else if(Number(a.value)===q[2])score++});
+ const out=document.getElementById("examResult");out.className="result show";
+ if(missing){out.textContent="Il reste "+missing+" question(s) sans réponse.";return}
+ const pct=Math.round(score/20*100),date=new Date().toLocaleString("fr-FR");
+ const r=getExamResults();r.unshift({score,pct,date});localStorage.setItem(EXAM_KEY,JSON.stringify(r.slice(0,50)));
+ out.textContent="Résultat : "+score+"/20 ("+pct+" %). "+(pct>=70?"Seuil pédagogique atteint.":"Relis les cours et recommence.")+" Ce score ne valide pas une compétence clinique.";
+ updateProgress();
+});
+document.getElementById("examReset").addEventListener("click",()=>{document.getElementById("examForm").reset();document.getElementById("examResult").className="result";document.getElementById("examResult").textContent=""});
+document.getElementById("clearProgress").addEventListener("click",()=>{if(confirm("Effacer les résultats enregistrés ?")){localStorage.removeItem(EXAM_KEY);updateProgress()}});
+document.getElementById("profileForm").addEventListener("submit",e=>{
+ e.preventDefault();const p={name:document.getElementById("studentName").value.trim(),level:document.getElementById("studentLevel").value};
+ localStorage.setItem(PROFILE_KEY,JSON.stringify(p));const m=document.getElementById("profileMsg");m.className="result show";m.textContent="Profil enregistré sur cet appareil.";updateCertificate();
+});
+function loadStudentProfile(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");document.getElementById("studentName").value=p.name||"";document.getElementById("studentLevel").value=p.level||""}catch(e){}}
+function printSheet(id){
+ const content=document.getElementById(id).innerHTML,w=window.open("","_blank");
+ if(!w){alert("Autorise les fenêtres contextuelles pour imprimer.");return}
+ w.document.write("<!doctype html><html lang='fr'><meta charset='utf-8'><title>Fiche PERFUSION PRO</title><style>body{font-family:Arial;padding:28px;line-height:1.6;color:#19343a}h1,h2{color:#087e8b}</style><body>"+content+"<p>Support pédagogique uniquement.</p></body></html>");
+ w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
+document.getElementById("printCert").addEventListener("click",()=>{
+ if(!getExamResults().some(x=>x.pct>=70)){alert("Un examen avec au moins 70 % est nécessaire.");return}
+ const content=document.getElementById("certificate").outerHTML,w=window.open("","_blank");
+ if(!w){alert("Autorise les fenêtres contextuelles pour imprimer.");return}
+ w.document.write("<!doctype html><html lang='fr'><meta charset='utf-8'><title>Attestation PERFUSION PRO</title><style>body{font-family:Arial;padding:30px}.certificate{border:7px double #087e8b;padding:35px;text-align:center;line-height:1.7}</style><body>"+content+"</body></html>");
+ w.document.close();w.focus();setTimeout(()=>w.print(),300);
+});
+buildExam();loadStudentProfile();updateProgress();
+
+renderHistory();
+</script>
+</body>
+</html>
